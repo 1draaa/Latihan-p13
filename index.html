@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aksi Hijau - Komunitas Pemuda Peduli Lingkungan Tangsel</title>
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Kustomisasi utilitas Tailwind tambahan untuk kompatibilitas versi */
+        .bg-emerald-gradient {
+            background: linear-gradient(135deg, #064e3b 0%, #10b981 100%);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- ========================================== -->
+    <!-- 1. NAVIGATION BAR                          -->
+    <!-- ========================================== -->
+    <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2 cursor-pointer" onclick="navigateTo('home')">
+                    <div class="bg-emerald-100 text-emerald-600 p-2.5 rounded-xl shadow-inner">
+                        <i class="fa-solid fa-leaf text-xl animate-pulse"></i>
+                    </div>
+                    <span class="text-2xl font-bold tracking-tight bg-gradient-to-r from-emerald-800 to-emerald-500 bg-clip-text text-transparent">Aksi Hijau</span>
+                </div>
+
+                <!-- Desktop Nav Menus -->
+                <div class="hidden md:flex space-x-8 font-medium">
+                    <button onclick="navigateTo('home')" class="nav-link text-emerald-600 hover:text-emerald-700 transition">Beranda</button>
+                    <button onclick="scrollToSection('projects-section')" class="nav-link text-slate-600 hover:text-emerald-600 transition">Proyek Donasi</button>
+                    <button onclick="scrollToSection('education-section')" class="nav-link text-slate-600 hover:text-emerald-600 transition">Edukasi Hub</button>
+                    <button onclick="scrollToSection('about-section')" class="nav-link text-slate-600 hover:text-emerald-600 transition">Tentang Kami</button>
+                </div>
+
+                <!-- Auth Area -->
+                <div id="auth-nav-area" class="flex items-center space-x-4">
+                    <!-- Default State (Belum Login) -->
+                    <button id="btn-login-trigger" onclick="openAuthModal('login')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5 cursor-pointer">
+                        <i class="fa-solid fa-right-to-bracket mr-2"></i>Masuk / Daftar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow">
+
+        <!-- ========================================== -->
+        <!-- MAIN SPA PAGE (HOME & CORE FEATURES)        -->
+        <!-- ========================================== -->
+        <div id="page-home" class="spa-page">
+            
+            <!-- 2. HERO SECTION -->
+            <section class="relative bg-slate-900 text-white py-24 md:py-32 overflow-hidden">
+                <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                <div class="absolute -top-40 -right-40 w-96 h-96 bg-emerald-500 rounded-full blur-3xl opacity-30"></div>
+                <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-mint-400 rounded-full blur-3xl opacity-20"></div>
+                
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <span class="inline-block bg-emerald-500/10 text-emerald-400 font-semibold px-4 py-1.5 rounded-full text-sm mb-6 border border-emerald-500/20">
+                                <i class="fa-solid fa-location-dot mr-2"></i>Pemuda Tangerang Selatan
+                            </span>
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                                Nyata Beraksi, <br><span class="text-emerald-400">Bumi Kembali Asri.</span>
+                            </h1>
+                            <p class="text-lg text-slate-300 mb-8 max-w-xl leading-relaxed">
+                                Wadah kolaborasi pemuda Tangsel untuk restorasi pesisir dan digitalisasi edukasi pengelolaan sampah rumah tangga demi masa depan yang berkelanjutan.
+                            </p>
+                            <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                                <a href="#projects-section" class="bg-emerald-500 hover:bg-emerald-600 text-white font-medium text-center px-8 py-4 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
+                                    Mulai Berdonasi <i class="fa-solid fa-arrow-right ml-2"></i>
+                                </a>
+                                <button onclick="simulateVolunteerRegistration()" class="border border-slate-700 hover:border-emerald-500 bg-slate-800/50 hover:bg-slate-800 text-white font-medium px-8 py-4 rounded-xl transition transform hover:-translate-y-0.5 cursor-pointer">
+                                    <i class="fa-solid fa-users mr-2"></i>Gabung Relawan
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Statistics Cards Grid -->
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="bg-slate-800/50 backdrop-blur border border-slate-700/50 p-6 rounded-2xl shadow-xl transition hover:border-emerald-500/50">
+                                <div class="text-emerald-400 text-3xl mb-2"><i class="fa-solid fa-tree"></i></div>
+                                <div class="text-3xl font-bold" id="stat-trees">1,240</div>
+                                <div class="text-sm text-slate-400 font-medium mt-1">Mangrove Tertanam</div>
+                            </div>
+                            <div class="bg-slate-800/50 backdrop-blur border border-slate-700/50 p-6 rounded-2xl shadow-xl transition hover:border-emerald-500/50">
+                                <div class="text-emerald-400 text-3xl mb-2"><i class="fa-solid fa-wallet"></i></div>
+                                <div class="text-3xl font-bold" id="stat-funds">Rp 42.5M+</div>
+                                <div class="text-sm text-slate-400 font-medium mt-1">Total Dana Tersalurkan</div>
+                            </div>
+                            <div class="bg-slate-800/50 backdrop-blur border border-slate-700/50 p-6 rounded-2xl shadow-xl transition hover:border-emerald-500/50">
+                                <div class="text-emerald-400 text-3xl mb-2"><i class="fa-solid fa-user-group"></i></div>
+                                <div class="text-3xl font-bold" id="stat-volunteers">350+</div>
+                                <div class="text-sm text-slate-400 font-medium mt-1">Relawan Aktif Tangsel</div>
+                            </div>
+                            <div class="bg-slate-800/50 backdrop-blur border border-slate-700/50 p-6 rounded-2xl shadow-xl transition hover:border-emerald-500/50">
+                                <div class="text-emerald-400 text-3xl mb-2"><i class="fa-solid fa-dumpster animate-bounce"></i></div>
+                                <div class="text-3xl font-bold" id="stat-waste">2.8 Ton</div>
+                                <div class="text-sm text-slate-400 font-medium mt-1">Sampah Terkelola</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. CROWDFUNDING SECTION -->
+            <section id="projects-section" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-xs uppercase tracking-widest font-bold text-emerald-600 mb-2">Program Unggulan</h2>
+                    <p class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">Patungan Kebaikan untuk Lingkungan</p>
+                    <p class="mt-4 text-slate-600">Salurkan kepedulian Anda melalui proyek nyata pemuda Tangerang Selatan. Transparan, berdampak langsung, dan terlacak secara sistematis.</p>
+                </div>
+
+                <!-- Dynamic Project Cards Container -->
+                <div id="projects-container" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Project Cards will be rendered by JS dynamic state -->
+                </div>
+            </section>
+
+            <!-- 4. EDUKASI HUB SECTION -->
+            <section id="education-section" class="py-24 bg-slate-100 border-t border-b border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                        <div>
+                            <h2 class="text-xs uppercase tracking-widest font-bold text-emerald-600 mb-2">Edukasi Sampah</h2>
+                            <p class="text-3xl font-bold tracking-tight text-slate-900">Mulai dari Rumah Tangga</p>
+                            <p class="mt-2 text-slate-600 max-w-xl">Pahami metode pemilahan dan pengolahan limbah mandiri dengan panduan praktis berikut.</p>
+                        </div>
+                        <!-- Search & Filter Controls -->
+                        <div class="mt-6 md:mt-0 flex w-full md:w-auto max-w-md">
+                            <div class="relative w-full">
+                                <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                </span>
+                                <input type="text" id="edu-search-input" oninput="handleEducationSearch(this.value)" placeholder="Cari panduan edukasi..." class="w-full pl-10 pr-4 py-3 bg-white border border-slate-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Articles Grid -->
+                    <div id="education-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Education items will be injected dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ABOUT US SECTION -->
+            <section id="about-section" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl bg-emerald-900 text-white p-12 min-h-[400px] flex flex-col justify-between">
+                        <div class="absolute inset-0 bg-emerald-gradient opacity-90 mix-blend-multiply"></div>
+                        <div class="relative z-10">
+                            <i class="fa-solid fa-quote-left text-5xl text-emerald-300 opacity-50 mb-6"></i>
+                            <p class="text-xl sm:text-2xl font-light italic leading-relaxed mb-8">
+                                "Tangerang Selatan adalah rumah kita. Menjaga pesisir dari abrasi dan membebaskan pemukiman dari tumpukan sampah tak terkelola adalah manifestasi bakti pemuda."
+                            </p>
+                        </div>
+                        <div class="relative z-10 flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-emerald-800 font-bold text-lg">AH</div>
+                            <div>
+                                <h4 class="font-semibold text-white">Presidium Pemuda Aksi Hijau</h4>
+                                <p class="text-sm text-emerald-200">Kolektif Aktivis Lingkungan Tangsel</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h2 class="text-xs uppercase tracking-widest font-bold text-emerald-600 mb-2">Tentang Kami</h2>
+                        <h3 class="text-3xl font-bold tracking-tight text-slate-900 mb-6">Bergerak Bersama Mengukir Dampak Nyata</h3>
+                        <p class="text-slate-600 mb-6 leading-relaxed">
+                            Aksi Hijau didirikan oleh aliansi mahasiswa dan komunitas pemuda di Tangerang Selatan pada awal tahun 2026. Berangkat dari kegelisahan terhadap masalah sampah harian dan pentingnya sabuk perlindungan hijau di muara sungai, kami mengintegrasikan aksi lapangan dengan keterbukaan teknologi.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="bg-emerald-100 text-emerald-600 p-2 rounded-lg mt-1"><i class="fa-solid fa-check"></i></div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-900">Transparansi Finansial Mutlak</h4>
+                                    <p class="text-slate-600 text-sm">Setiap rupiah donasi diaudit dan dialokasikan 100% untuk pengadaan bibit dan logistik warga.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="bg-emerald-100 text-emerald-600 p-2 rounded-lg mt-1"><i class="fa-solid fa-check"></i></div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-900">Edukasi Berbasis Output</h4>
+                                    <p class="text-slate-600 text-sm">Membantu mengubah paradigma sampah domestik menjadi bahan bernilai ekonomis (kompos & kerajinan kreatif).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ========================================== -->
+        <!-- MEMBER DASHBOARD PAGE                      -->
+        <!-- ========================================== -->
+        <div id="page-dashboard" class="spa-page hidden py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Sidebar Profil -->
+                <div class="w-full lg:w-1/3 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm h-fit">
+                    <div class="text-center pb-6 border-b border-slate-100">
+                        <div class="w-24 h-24 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center text-3xl font-bold mx-auto mb-4 shadow-inner" id="dash-avatar">
+                            -
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900" id="dash-name">-</h3>
+                        <p class="text-sm text-slate-500 mt-1" id="dash-email">-</p>
+                        <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full mt-3">
+                            <i class="fa-solid fa-shield-halved mr-1"></i>Anggota Hijau
+                        </span>
+                    </div>
+
+                    <div class="py-6 space-y-4">
+                        <div>
+                            <span class="text-xs text-slate-400 block uppercase font-bold tracking-wider">Asal Instansi / Universitas</span>
+                            <span class="text-slate-700 font-medium" id="dash-institution">-</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 block uppercase font-bold tracking-wider">ID / NIM Anggota</span>
+                            <span class="text-slate-700 font-mono font-medium" id="dash-nim">-</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 block uppercase font-bold tracking-wider">Nomor Handphone</span>
+                            <span class="text-slate-700 font-medium" id="dash-phone">-</span>
+                        </div>
+                    </div>
+
+                    <button onclick="handleLogout()" class="w-full bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 font-medium py-3 rounded-xl transition flex items-center justify-center space-x-2 cursor-pointer">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Keluar dari Akun</span>
+                    </button>
+                </div>
+
+                <!-- Main Section Dashboard -->
+                <div class="w-full lg:w-2/3 space-y-8">
+                    <!-- Dashboard Header Widget -->
+                    <div class="bg-emerald-gradient text-white p-8 rounded-2xl shadow-xl relative overflow-hidden">
+                        <div class="absolute -right-10 -bottom-10 text-9xl opacity-10"><i class="fa-solid fa-seedling"></i></div>
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-2">Selamat Datang Pejuang Hijau!</h2>
+                        <p class="text-emerald-100 max-w-xl">Halaman ini memantau rekam jejak kontribusi nyata Anda dalam mendanai rehabilitasi ekosistem lokal Tangerang Selatan.</p>
+                        
+                        <!-- Claim Certificate Trigger Area -->
+                        <div class="mt-6 pt-6 border-t border-white/20 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                            <div>
+                                <h4 class="font-semibold text-white">Sertifikat Digital Relawan</h4>
+                                <p class="text-xs text-emerald-200">Klaim piagam partisipasi digital resmi dari komite komunitasi.</p>
+                            </div>
+                            <button onclick="openCertificateModal()" class="bg-white text-emerald-900 font-semibold px-5 py-2.5 rounded-xl shadow-md hover:bg-emerald-50 transition flex items-center space-x-2 cursor-pointer w-full sm:w-auto text-center justify-center">
+                                <i class="fa-solid fa-certificate text-emerald-600"></i> <span>Klaim Sertifikat</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Donation History Tracker -->
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                        <h3 class="text-lg font-bold text-slate-900 mb-4"><i class="fa-solid fa-clock-rotate-left mr-2 text-emerald-600"></i>Riwayat Donasi Pribadi</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-slate-200 text-slate-400 text-xs uppercase tracking-wider">
+                                        <th class="pb-3 font-semibold">Proyek</th>
+                                        <th class="pb-3 font-semibold">Tanggal</th>
+                                        <th class="pb-3 font-semibold">Nominal</th>
+                                        <th class="pb-3 font-semibold">Metode</th>
+                                        <th class="pb-3 font-semibold text-right">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="donation-history-rows" class="text-sm divide-y divide-slate-100">
+                                    <!-- History items injected here via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="no-donation-fallback" class="hidden text-center py-12 text-slate-400">
+                            <i class="fa-solid fa-receipt text-4xl mb-3 block opacity-50"></i>
+                            <p>Anda belum menyimulasikan transaksi donasi sejauh ini.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 7. FOOTER SECTION                          -->
+    <!-- ========================================== -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="bg-emerald-600 text-white p-2 rounded-lg"><i class="fa-solid fa-leaf"></i></div>
+                        <span class="text-xl font-bold text-white tracking-tight">Aksi Hijau</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Gerakan akar rumput inklusif pemuda Tangerang Selatan yang berkomitmen penuh merawat keberlanjutan ekologi kota lewat sinergi teknologi dan edukasi.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Kontak Sekretariat</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><i class="fa-solid fa-map-location-dot mr-2 text-emerald-500"></i> Jl. Pahlawan Serpong No. 42, Tangerang Selatan, Banten</li>
+                        <li><i class="fa-solid fa-envelope mr-2 text-emerald-500"></i> kontak@aksihijau.org</li>
+                        <li><i class="fa-solid fa-phone mr-2 text-emerald-500"></i> +62 812-3456-7890</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Media Sosial</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-slate-800 hover:bg-emerald-600 hover:text-white transition rounded-xl flex items-center justify-center text-lg"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 bg-slate-800 hover:bg-emerald-600 hover:text-white transition rounded-xl flex items-center justify-center text-lg"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" class="w-10 h-10 bg-slate-800 hover:bg-emerald-600 hover:text-white transition rounded-xl flex items-center justify-center text-lg"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 text-center text-xs">
+                <p>&copy; 2026 Aksi Hijau Tangerang Selatan. Hak Cipta Dilindungi Undang-Undang.</p>
+                <p class="mt-1 text-slate-600">Dirancang khusus sebagai SPA fungsional responsif premium.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- MODAL COMPONENT: AUTH (LOGIN & REGISTER)   -->
+    <!-- ========================================== -->
+    <div id="modal-auth" class="fixed inset-0 z-50 overflow-y-auto hidden">
+        <div class="min-h-screen px-4 text-center flex items-center justify-center">
+            <!-- Background Overlay -->
+            <div class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity" onclick="closeAuthModal()"></div>
+            
+            <div class="inline-block w-full max-w-md my-8 overflow-hidden text-left align-middle transition-all transform bg-white shadow-2xl rounded-2xl relative z-10 border border-slate-100">
+                <!-- Modal Tabs header -->
+                <div class="flex border-b border-slate-200">
+                    <button id="tab-login" onclick="switchAuthTab('login')" class="w-1/2 py-4 text-center font-semibold text-sm tracking-wide border-b-2 border-emerald-600 text-emerald-600 cursor-pointer">MASUK</button>
+                    <button id="tab-register" onclick="switchAuthTab('register')" class="w-1/2 py-4 text-center font-semibold text-sm tracking-wide border-b-2 border-transparent text-slate-500 hover:text-slate-700 cursor-pointer">DAFTAR BARU</button>
+                </div>
+                
+                <div class="p-6">
+                    <!-- LOGIN FORM -->
+                    <form id="form-login" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Email Anda</label>
+                            <input type="email" id="login-email" required placeholder="nama@email.com" class="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Kata Sandi</label>
+                            <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                        </div>
+                        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-3 rounded-xl shadow-md transition cursor-pointer">Masuk Sekarang</button>
+                    </form>
+
+                    <!-- REGISTER FORM -->
+                    <form id="form-register" onsubmit="handleRegisterSubmit(event)" class="space-y-4 hidden">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Nama Lengkap</label>
+                            <input type="text" id="reg-name" required placeholder="Ahmad Fauzi" class="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Nomor HP</label>
+                                <input type="tel" id="reg-phone" required placeholder="0812345..." class="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Asal Instansi/Kelas</label>
+                                <input type="text" id="reg-institution" required placeholder="UIN / UNPAM / Umum" class="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">NIM / ID Anggota <span class="text-xs text-slate-400">(Opsional)</span></label>
+                            <input type="text" id="reg-nim" placeholder="2026104055" class="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Alamat Email</label>
+                            <input type="email" id="reg-email" required placeholder="fauzi@domain.com" class="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Kata Sandi</label>
+                            <input type="password" id="reg-password" required placeholder="Minimal 6 karakter" minlength="6" class="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                        </div>
+                        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-3 rounded-xl shadow-md transition cursor-pointer">Buat Akun Member</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL COMPONENT: CROWDFUNDING DONATION      -->
+    <!-- ========================================== -->
+    <div id="modal-donate" class="fixed inset-0 z-50 overflow-y-auto hidden">
+        <div class="min-h-screen px-4 text-center flex items-center justify-center">
+            <div class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity" onclick="closeDonateModal()"></div>
+            
+            <div class="inline-block w-full max-w-md my-8 overflow-hidden text-left align-middle transition-all transform bg-white shadow-2xl rounded-2xl relative z-10 border border-slate-100 p-6">
+                <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-100">
+                    <h3 class="text-xl font-bold text-slate-900" id="donate-modal-title">Simulasi Donasi</h3>
+                    <button onclick="closeDonateModal()" class="text-slate-400 hover:text-slate-600 text-lg cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <form onsubmit="handleDonateSubmit(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Nama Donatur</label>
+                        <input type="text" id="donate-name" required placeholder="Hamba Allah / Nama Terang" class="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Nominal Donasi (Rupiah)</label>
+                        <input type="number" id="donate-amount" min="10000" required placeholder="Contoh: 50000" class="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                        <span class="text-xs text-slate-400 mt-1 block">Minimal donasi Rp 10.000</span>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Metode Pembayaran (Simulasi)</label>
+                        <select id="donate-method" class="w-full px-4 py-2.5 border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                            <option value="GoPay">GoPay</option>
+                            <option value="OVO">OVO</option>
+                            <option value="Dana">Dana</option>
+                            <option value="Transfer Bank Mandiri">Transfer Bank Mandiri</option>
+                            <option value="Transfer Bank BCA">Transfer Bank BCA</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-3 rounded-xl shadow-lg transition tracking-wide cursor-pointer">Konfirmasi & Bayar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL COMPONENT: VOLUNTEER CERTIFICATE      -->
+    <!-- ========================================== -->
+    <div id="modal-certificate" class="fixed inset-0 z-50 overflow-y-auto hidden">
+        <div class="min-h-screen px-4 text-center flex items-center justify-center">
+            <div class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm" onclick="closeCertificateModal()"></div>
+            
+            <div class="inline-block w-full max-w-3xl my-8 overflow-hidden text-left align-middle transition-all transform bg-white shadow-2xl rounded-2xl relative z-10 p-8">
+                <div class="flex justify-between items-center mb-6 pb-2 border-b border-slate-100">
+                    <h3 class="text-lg font-bold text-slate-900">E-Sertifikat Digital Kolektif</h3>
+                    <button onclick="closeCertificateModal()" class="text-slate-400 hover:text-slate-600 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <!-- Printable Area Wrapper -->
+                <div id="printable-certificate-card" class="bg-stone-50 border-8 border-double border-emerald-800 p-8 sm:p-12 text-center rounded-lg relative shadow-inner overflow-hidden">
+                    <!-- Watermark / Accents -->
+                    <div class="absolute -right-20 -bottom-20 text-slate-200/40 text-[15rem] pointer-events-none rotate-12"><i class="fa-solid fa-leaf"></i></div>
+                    
+                    <h4 class="text-emerald-800 font-serif text-2xl tracking-widest uppercase font-bold mb-1">Sertifikat Penghargaan</h4>
+                    <span class="text-xs tracking-widest text-slate-400 font-mono block mb-6">NO: AH-TNGSL/2026/V/0991</span>
+                    
+                    <p class="text-slate-600 font-serif italic mb-4">Diberikan dengan hormat dan apresiasi tertinggi kepada:</p>
+                    <h2 class="text-3xl font-bold font-serif text-slate-900 underline decoration-emerald-600 decoration-2" id="cert-user-name">Nama Lengkap Anggota</h2>
+                    <p class="text-sm text-slate-500 mt-2 font-mono" id="cert-user-id">NIM/ID: -</p>
+                    
+                    <div class="max-w-xl mx-auto my-6 border-t border-b border-stone-200 py-4">
+                        <p class="text-slate-700 text-sm leading-relaxed">
+                            Atas partisipasi aktif, dedikasi, serta kontribusi finansial/lapangan dalam menyukseskan program pemulihan ekologi pesisir dan kampanye pemilahan sampah mandiri bersama <strong>Komunitas Pemuda Aksi Hijau Tangerang Selatan 2026</strong>.
+                        </p>
+                    </div>
+
+                    <div class="flex justify-between items-end mt-12 px-6">
+                        <div class="text-left">
+                            <span class="text-xs text-slate-400 block font-mono">Lokasi Pengesahan:</span>
+                            <span class="text-sm font-semibold text-slate-800">Ciputat, Tangerang Selatan</span>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-24 h-12 border-b border-dashed border-slate-400 mx-auto mb-1 flex items-center justify-center text-emerald-700 font-serif italic text-xs select-none">Aksi Hijau TTD</div>
+                            <span class="text-xs font-bold text-slate-800 block">Komite Pelaksana Utama</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Printable Action Trigger Buttons -->
+                <div class="mt-6 flex justify-end space-x-3">
+                    <button onclick="window.print()" class="bg-slate-900 hover:bg-slate-800 text-white font-medium px-5 py-2.5 rounded-xl text-sm shadow flex items-center space-x-2 cursor-pointer">
+                        <i class="fa-solid fa-print"></i> <span>Cetak Dokumen / Simpan PDF</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT APP LOGIC STATE MANAGEMENT       -->
+    <!-- ========================================== -->
+    <script>
+        // --- 1. SEED DATA & INITIAL STATES ---
+        const DEFAULT_PROJECTS = [
+            {
+                id: "mangrove-pro",
+                title: "Restorasi Mangrove Pesisir & Sabuk Hijau",
+                description: "Penanaman 1.000 bibit mangrove di muara sungai pesisir terancam abrasi, melibatkan aliansi karang taruna Tangsel.",
+                target: 25000000,
+                current: 18450000,
+                image: "https://images.unsplash.com/photo-1621417031273-0306ee1b1ca2?auto=format&fit=crop&q=80&w=600"
+            },
+            {
+                id: "trash-edu-pro",
+                title: "Edukasi Sampah Kreatif & Bank Sampah Warga",
+                description: "Pengadaan komposter rumah tangga gratis dan lokakarya daur ulang plastik bernilai jual untuk ibu-ibu PKK.",
+                target: 15000000,
+                current: 6200000,
+                image: "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&q=80&w=600"
+            }
+        ];
+
+        const EDUCATION_ARTICLES = [
+            {
+                title: "Cara Mudah Memilah Sampah 3R di Rumah",
+                excerpt: "Langkah mendasar mengelompokkan sampah organik, anorganik, dan residu agar mempermudah alur distribusi Tempat Pemrosesan Akhir.",
+                category: "Tips Praktis",
+                readTime: "3 min baca"
+            },
+            {
+                title: "Pembuatan Kompos Skala Rumah Tangga",
+                excerpt: "Memanfaatkan sisa sayur dapur menggunakan metode takakura sederhana tanpa menimbulkan bau busuk menyengat di pekarangan.",
+                category: "Kompos",
+                readTime: "5 min baca"
+            },
+            {
+                title: "Bahaya Laten Sampah Plastik Elektronik",
+                excerpt: "Mengenal limbah B3 dari sisa gawai bekas rumah tangga dan bagaimana cara penyaluran kolektif yang aman di area Tangerang Selatan.",
+                category: "Wawasan",
+                readTime: "4 min baca"
+            }
+        ];
+
+        // Global Active Variables Tracking Current Session State
+        let activeProjectIdForDonation = null;
+
+        // --- 2. LIFECYCLE & DOMContentLoaded INITIALIZATION ---
+        document.addEventListener("DOMContentLoaded", () => {
+            initDatabase();
+            renderProjects();
+            renderEducationHub(EDUCATION_ARTICLES);
+            checkSessionAuth();
+        });
+
+        // Initialize LocalStorage with Seed Data if not exists
+        function initDatabase() {
+            if (!localStorage.getItem("ah_projects")) {
+                localStorage.setItem("ah_projects", JSON.stringify(DEFAULT_PROJECTS));
+            }
+            if (!localStorage.getItem("ah_global_donations")) {
+                localStorage.setItem("ah_global_donations", JSON.stringify([]));
+            }
+            if (!localStorage.getItem("ah_users")) {
+                localStorage.setItem("ah_users", JSON.stringify([])); // Stores registered users database array
+            }
+        }
+
+        // --- 3. RENDERING LAYOUT ENGINE (DYNAMIC WORKFLOWS) ---
+        function renderProjects() {
+            const projects = JSON.parse(localStorage.getItem("ah_projects")) || DEFAULT_PROJECTS;
+            const container = document.getElementById("projects-container");
+            container.innerHTML = "";
+
+            projects.forEach(project => {
+                const percent = Math.min(Math.round((project.current / project.target) * 100), 100);
+                
+                const cardHtml = `
+                    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
+                        <div class="relative h-56 overflow-hidden bg-slate-200">
+                            <img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-4 left-4 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">AKTIF</div>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 group-hover:text-emerald-700 transition mb-2">${project.title}</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-6">${project.description}</p>
+                            </div>
+                            
+                            <div>
+                                <!-- Progress Tracker Section -->
+                                <div class="mb-4">
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span class="text-slate-500">Terkumpul: <strong class="text-slate-800">Rp ${project.current.toLocaleString('id-ID')}</strong></span>
+                                        <span class="font-semibold text-emerald-600">${percent}%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden border border-slate-200/50">
+                                        <div class="bg-gradient-to-r from-emerald-500 to-emerald-600 h-full rounded-full transition-all duration-1000" style="width: ${percent}%"></div>
+                                    </div>
+                                    <div class="text-xs text-slate-400 mt-1.5 flex justify-between">
+                                        <span>Target Dana: Rp ${project.target.toLocaleString('id-ID')}</span>
+                                    </div>
+                                </div>
+                                <button onclick="openDonateModal('${project.id}')" class="w-full bg-slate-900 hover:bg-emerald-600 text-white font-medium py-3 rounded-xl shadow-md transition-all duration-300 cursor-pointer flex items-center justify-center space-x-2">
+                                    <span>Donasi Sekarang</span> <i class="fa-solid fa-heart text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += cardHtml;
+            });
+        }
+
+        function renderEducationHub(articles) {
+            const container = document.getElementById("education-container");
+            container.innerHTML = "";
+
+            if (articles.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-12 text-slate-400">
+                        <i class="fa-solid fa-folder-open text-4xl mb-2 block opacity-50"></i>
+                        <p>Tidak menemukan modul edukasi yang cocok dengan kata kunci Anda.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            articles.forEach(art => {
+                const artHtml = `
+                    <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="bg-emerald-50 text-emerald-700 text-xs font-semibold px-2.5 py-1 rounded-md border border-emerald-100">${art.category}</span>
+                                <span class="text-xs text-slate-400"><i class="fa-regular fa-clock mr-1"></i> ${art.readTime}</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2 hover:text-emerald-600 transition cursor-pointer">${art.title}</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">${art.excerpt}</p>
+                        </div>
+                        <button onclick="alert('Simulasi Membuka Modul Lengkap: ${art.title}')" class="text-emerald-600 hover:text-emerald-700 text-sm font-semibold inline-flex items-center group cursor-pointer">
+                            Baca Selengkapnya <i class="fa-solid fa-arrow-right ml-1 transform group-hover:translate-x-1 transition"></i>
+                        </button>
+                    </div>
+                `;
+                container.innerHTML += artHtml;
+            });
+        }
+
+        // --- 4. NAVIGATION & SPA ROUTING ENGINE ---
+        function navigateTo(pageId) {
+            document.querySelectorAll('.spa-page').forEach(page => page.classList.add('hidden'));
+            document.getElementById(`page-${pageId}`).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Menyesuaikan tampilan active nav jika diperlukan
+            if (pageId === 'dashboard') {
+                loadDashboardData();
+            }
+        }
+
+        function scrollToSection(sectionId) {
+            // Memastikan user diantarkan ke halaman Beranda terlebih dahulu jika sedang di dashboard
+            navigateTo('home');
+            setTimeout(() => {
+                const target = document.getElementById(sectionId);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            }, 100);
+        }
+
+        // --- 5. AUTHENTICATION MODULE (LOCALSTORAGE STATE SIMULATION) ---
+        function openAuthModal(tab) {
+            document.getElementById("modal-auth").classList.remove("hidden");
+            switchAuthTab(tab);
+        }
+
+        function closeAuthModal() {
+            document.getElementById("modal-auth").classList.add("hidden");
+        }
+
+        function switchAuthTab(tab) {
+            const loginForm = document.getElementById("form-login");
+            const regForm = document.getElementById("form-register");
+            const loginTabBtn = document.getElementById("tab-login");
+            const regTabBtn = document.getElementById("tab-register");
+
+            if (tab === 'login') {
+                loginForm.classList.remove("hidden");
+                regForm.classList.add("hidden");
+                loginTabBtn.className = "w-1/2 py-4 text-center font-semibold text-sm tracking-wide border-b-2 border-emerald-600 text-emerald-600 cursor-pointer";
+                regTabBtn.className = "w-1/2 py-4 text-center font-semibold text-sm tracking-wide border-b-2 border-transparent text-slate-500 hover:text-slate-700 cursor-pointer";
+            } else {
+                loginForm.classList.add("hidden");
+                regForm.classList.remove("hidden");
+                loginTabBtn.className = "w-1/2 py-4 text-center font-semibold text-sm tracking-wide border-b-2 border-transparent text-slate-500 hover:text-slate-700 cursor-pointer";
+                regTabBtn.className = "w-1/2 py-4 text-center font-semibold text-sm tracking-wide border-b-2 border-emerald-600 text-emerald-600 cursor-pointer";
+            }
+        }
+
+        function handleRegisterSubmit(e) {
+            e.preventDefault();
+            const users = JSON.parse(localStorage.getItem("ah_users")) || [];
+            
+            const email = document.getElementById("reg-email").value.trim();
+            if (users.some(u => u.email === email)) {
+                alert("Alamat email ini sudah terdaftar sebagai Anggota Pejuang Hijau!");
+                return;
+            }
+
+            const newUser = {
+                name: document.getElementById("reg-name").value.trim(),
+                phone: document.getElementById("reg-phone").value.trim(),
+                institution: document.getElementById("reg-institution").value.trim(),
+                nim: document.getElementById("reg-nim").value.trim() || "N/A - Umum",
+                email: email,
+                password: document.getElementById("reg-password").value // Enkripsi real diabaikan untuk tujuan simulasi frontend
+            };
+
+            users.push(newUser);
+            localStorage.setItem("ah_users", JSON.stringify(users));
+            alert("Registrasi Sukses! Silakan masuk menggunakan akun baru Anda.");
+            document.getElementById("form-register").reset();
+            switchAuthTab('login');
+        }
+
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            const users = JSON.parse(localStorage.getItem("ah_users")) || [];
+            const email = document.getElementById("login-email").value.trim();
+            const pass = document.getElementById("login-password").value;
+
+            const matchedUser = users.find(u => u.email === email && u.password === pass);
+
+            if (!matchedUser) {
+                alert("Email atau Kata Sandi salah! Coba akun simulasi baru atau daftarkan email baru.");
+                return;
+            }
+
+            // Set User Session
+            localStorage.setItem("ah_session_user", JSON.stringify(matchedUser));
+            closeAuthModal();
+            document.getElementById("form-login").reset();
+            checkSessionAuth();
+            
+            // Redirect langsung ke Dashboard Area demi kepuasan UI/UX user
+            navigateTo('dashboard');
+        }
+
+        function checkSessionAuth() {
+            const sessionUser = localStorage.getItem("ah_session_user");
+            const authArea = document.getElementById("auth-nav-area");
+
+            if (sessionUser) {
+                const user = JSON.parse(sessionUser);
+                // Ubah tombol navigasi menjadi nama profil ringkas & link ke Dashboard
+                authArea.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <button onclick="navigateTo('dashboard')" class="bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold px-4 py-2.5 rounded-xl text-sm border border-emerald-200 transition cursor-pointer flex items-center space-x-2">
+                            <i class="fa-solid fa-user-gear"></i> <span class="max-w-[120px] truncate">${user.name}</span>
+                        </button>
+                    </div>
+                `;
+            } else {
+                // Kembalikan ke tombol standar masuk jika session tidak ditemukan
+                authArea.innerHTML = `
+                    <button id="btn-login-trigger" onclick="openAuthModal('login')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5 cursor-pointer">
+                        <i class="fa-solid fa-right-to-bracket mr-2"></i>Masuk / Daftar
+                    </button>
+                `;
+            }
+        }
+
+        function handleLogout() {
+            localStorage.removeItem("ah_session_user");
+            checkSessionAuth();
+            navigateTo('home');
+            alert("Anda telah berhasil keluar dari sistem akun.");
+        }
+
+        // --- 6. CROWDFUNDING TRANSACTION LOGIC ---
+        function openDonateModal(projectId) {
+            activeProjectIdForDonation = projectId;
+            
+            // Auto-fill nama jika user saat ini telah terautentikasi / masuk akun
+            const sessionUser = localStorage.getItem("ah_session_user");
+            if (sessionUser) {
+                const user = JSON.parse(sessionUser);
+                document.getElementById("donate-name").value = user.name;
+            } else {
+                document.getElementById("donate-name").value = "";
+            }
+
+            // Update judul kontekstual modal proyek donasi
+            const projects = JSON.parse(localStorage.getItem("ah_projects"));
+            const targetProj = projects.find(p => p.id === projectId);
+            if (targetProj) {
+                document.getElementById("donate-modal-title").innerText = `Donasi: ${targetProj.title}`;
+            }
+
+            document.getElementById("modal-donate").classList.remove("hidden");
+        }
+
+        function closeDonateModal() {
+            document.getElementById("modal-donate").classList.add("hidden");
+            activeProjectIdForDonation = null;
+        }
+
+        function handleDonateSubmit(e) {
+            e.preventDefault();
+            const amt = parseInt(document.getElementById("donate-amount").value);
+            const donorName = document.getElementById("donate-name").value.trim();
+            const payMethod = document.getElementById("donate-method").value;
+
+            if (amt < 10000) {
+                alert("Jumlah nominal donasi minimal adalah Rp 10.000.");
+                return;
+            }
+
+            // Update Dana Terkumpul Proyek pada Array Data State
+            const projects = JSON.parse(localStorage.getItem("ah_projects"));
+            const projIndex = projects.findIndex(p => p.id === activeProjectIdForDonation);
+            
+            if (projIndex !== -1) {
+                projects[projIndex].current += amt;
+                localStorage.setItem("ah_projects", JSON.stringify(projects));
+            }
+
+            // Simpan Data Riwayat Global / Riwayat Transaksi Akun Saat Ini
+            const globalDonations = JSON.parse(localStorage.getItem("ah_global_donations")) || [];
+            const sessionUser = localStorage.getItem("ah_session_user");
+            const currentLoggedEmail = sessionUser ? JSON.parse(sessionUser).email : "anonymous@guest.com";
+
+            const transactionLog = {
+                projectTitle: projects[projIndex] ? projects[projIndex].title : "Proyek Aksi Hijau",
+                donorEmail: currentLoggedEmail,
+                donorName: donorName,
+                amount: amt,
+                method: payMethod,
+                date: new Date().toLocaleDateString('id-ID', { year: 'numeric', month: 'short', day: 'numeric' })
+            };
+
+            globalDonations.unshift(transactionLog); // Masukkan di paling atas baris riwayat
+            localStorage.setItem("ah_global_donations", JSON.stringify(globalDonations));
+
+            alert(`Terima Kasih ${donorName}! Simulasi transaksi lewat ${payMethod} sukses terverifikasi.`);
+            
+            // Reset input form
+            document.getElementById("donate-amount").value = "";
+            closeDonateModal();
+
+            // Refresh Tampilan komponen UI yang terpengaruh
+            renderProjects();
+            if (!document.getElementById("page-dashboard").classList.contains("hidden")) {
+                loadDashboardData();
+            }
+        }
+
+        // --- 7. FILTER & SEARCH ENGINE SYSTEM ---
+        function handleEducationSearch(keyword) {
+            const cleanKeyword = keyword.toLowerCase().trim();
+            const filtered = EDUCATION_ARTICLES.filter(art => {
+                return art.title.toLowerCase().includes(cleanKeyword) || 
+                       art.excerpt.toLowerCase().includes(cleanKeyword) ||
+                       art.category.toLowerCase().includes(cleanKeyword);
+            });
+            renderEducationHub(filtered);
+        }
+
+        // --- 8. DASHBOARD REKAP DATA MODULE ---
+        function loadDashboardData() {
+            const sessionUser = localStorage.getItem("ah_session_user");
+            if (!sessionUser) {
+                alert("Silakan masuk menggunakan akun terdaftar terlebih dahulu untuk mengakses dasbor.");
+                openAuthModal('login');
+                navigateTo('home');
+                return;
+            }
+
+            const user = JSON.parse(sessionUser);
+            
+            // Injeksi Biodata Profil Member
+            document.getElementById("dash-name").innerText = user.name;
+            document.getElementById("dash-email").innerText = user.email;
+            document.getElementById("dash-institution").innerText = user.institution;
+            document.getElementById("dash-nim").innerText = user.nim;
+            document.getElementById("dash-avatar").innerText = user.name.charAt(0).toUpperCase();
+
+            // Saring Riwayat Donasi Berdasarkan Kepemilikan Email Akun Aktif
+            const allDonations = JSON.parse(localStorage.getItem("ah_global_donations")) || [];
+            const userDonations = allDonations.filter(d => d.donorEmail === user.email);
+
+            const tbody = document.getElementById("donation-history-rows");
+            const fallback = document.getElementById("no-donation-fallback");
+            tbody.innerHTML = "";
+
+            if (userDonations.length === 0) {
+                fallback.classList.remove("hidden");
+            } else {
+                fallback.classList.add("hidden");
+                userDonations.forEach(d => {
+                    const row = `
+                        <tr class="hover:bg-slate-50/80 transition duration-150">
+                            <td class="py-3.5 font-medium text-slate-900">${d.projectTitle}</td>
+                            <td class="py-3.5 text-slate-500">${d.date}</td>
+                            <td class="py-3.5 font-semibold text-emerald-700">Rp ${d.amount.toLocaleString('id-ID')}</td>
+                            <td class="py-3.5 text-slate-600">${d.method}</td>
+                            <td class="py-3.5 text-right"><span class="bg-green-100 text-green-800 text-xs px-2.5 py-0.5 rounded-full font-medium">Berhasil</span></td>
+                        </tr>
+                    `;
+                    tbody.innerHTML += row;
+                });
+            }
+        }
+
+        // --- 9. PIAGAM DIGITAL & COMPLEMENTARY SIMULATIONS ---
+        function openCertificateModal() {
+            const sessionUser = localStorage.getItem("ah_session_user");
+            if (!sessionUser) return;
+
+            const user = JSON.parse(sessionUser);
+            document.getElementById("cert-user-name").innerText = user.name;
+            document.getElementById("cert-user-id").innerText = `ID REG: AH-TS-${user.nim.replace(/\s+/g, '')}`;
+            
+            document.getElementById("modal-certificate").classList.remove("hidden");
+        }
+
+        function closeCertificateModal() {
+            document.getElementById("modal-certificate").classList.add("hidden");
+        }
+
+        function simulateVolunteerRegistration() {
+            const sessionUser = localStorage.getItem("ah_session_user");
+            if (!sessionUser) {
+                alert("Silakan daftarkan diri menjadi member Aksi Hijau terlebih dahulu melalui form masuk/daftar.");
+                openAuthModal('register');
+            } else {
+                alert("Selamat! Anda sudah terdaftar sebagai Pejuang Hijau Aktif di database Tangerang Selatan. Buka menu dashboard untuk klaim piagam.");
+                navigateTo('dashboard');
+            }
+        }
+    </script>
+</body>
+</html>
